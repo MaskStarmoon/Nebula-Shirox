@@ -64,12 +64,12 @@ module.exports = {
     const chat = data.chat || 0;
     const pp = data.pp || "https://pomf2.lain.la/f/3lkn210y.jpg";
     const bg = data.bg || "https://pomf2.lain.la/f/dd0ge6du.jpg";
-
+    const id = data.id || 0;
     const ach = data.ach || 0;
     const title = data.title || data.race || "Human";
     const maxExp = 100;
     const cmd = data.cmd || 0;
-    const allach = data.allach ?? data.allach?? 0;
+    const allach = data.allach ?? 0;
     const rein = data.rein ?? 0;
     const gacha = data.gacha ?? 0;
 

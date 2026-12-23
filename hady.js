@@ -381,7 +381,7 @@ async function downloadMedia(msg) {
         if (data[event.senderID].exp >= 100) {
             data[event.senderID].exp -= 100;
             data[event.senderID].level += 1;
-            await api.sendMessage(`Selamat *${data[event.senderID].nama}*, Kamu telah naik ke level ${data[event.senderID].level}!`, event.threadID);
+            await api.sendMessage(`Selamat *${data[event.senderID].nama}*!, Kamu telah naik ke level ${data[event.senderID].level}.`, event.threadID);
         }
         simpan();
 
@@ -484,7 +484,7 @@ const args = parts;
         const cek = global.kuldownNotif.get(key)
         if (cek === sekarang) global.kuldownNotif.delete(key)
     }, durasi)
-    return api.sendMessage("Pelan pelan... (>~<)", event.threadID, event.messageID)
+    return api.sendMessage(`Pelan pelan... (">~<)`, event.threadID, event.messageID)
 }
                     console.log(logo.info + `Menjalankan perintah ${hady.nama}.`);
                     if (!hady.peran || hady.peran == 0) {
@@ -496,7 +496,7 @@ const args = parts;
                     if (hady.peran == 1 && (fitri.includes(event.senderID) || fitriNums.includes(senderNum))) {
                         return await Ayanokoji({ api, event, args, setUser, getData });
                     }
-                    return api.setMessageReaction("🚫", event.messageID);
+                    return api.sendMessage("Kamu tidak diizinkan menggunakan perintah ini.", event.threadID, event.messageID);
                 }
                 if (!ditemukan) {
                     const mirip = saran(cmd, listCmd);

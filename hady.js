@@ -21,20 +21,25 @@ global.Ayanokoji = { awalan: awalan, nama: nama, warna: warna, admin: admin, log
 if (!global.KiyotakaHandlers) global.KiyotakaHandlers = new Map();
 
 //DATA AYANOKOJI 
+
+const fs = require("node:fs");
+const path = require("node:path");
+
 let data = {};
 const DB_PATH = path.join('hady-zen', 'kiyopon.db');
 if (fs.existsSync(DB_PATH)) {
     data = JSON.parse(fs.readFileSync(DB_PATH, 'utf-8'));
 }
+
 const DEFAULT_USER = {
-    "nama": "Kiyopon",
+    "nama": "Unknown",
     "yen": 0,
     "exp": 0,
     "level": 1,
     "chat": 0,
     "pp": "",
     "bg": "",
-    "title": "Dark Sistem",
+    "title": "",
     "flag": "jp",
     "daily": null,
     "gacha": 0,
@@ -44,7 +49,25 @@ const DEFAULT_USER = {
     "allach": 0,
     "rein": "",
     "taks": "",
+    "id": 0,
 };
+
+function simpan() {
+    fs.writeFile(DB_PATH, JSON.stringify(data, null, 2), (err) => {
+        if (err) {
+            console.log(logo.error + "Terjadi kesalahan pada db: ", err);
+        }
+    });
+}
+
+function getNextId() {
+    let max = 0;
+    for (const id in data) {
+        const n = Number(data[id]?.id) || 0;
+        if (n > max) max = n;
+    }
+    return max + 1;
+}
 
 function migrateData() {
     let berubah = false;
@@ -56,14 +79,19 @@ function migrateData() {
                 console.log(ayanokoji('database') + `${id} ditambah field baru: ${key} = ${DEFAULT_USER[key]}`);
             }
         }
+        if (!data[id].id) {
+            data[id].id = getNextId();
+            berubah = true;
+            console.log(ayanokoji('database') + `${id} dikasih id baru: ${data[id].id}`);
+        }
     }
     if (berubah) simpan();
 }
 
 function addData(id) {
     if (!data[id]) {
-        data[id] = { ...DEFAULT_USER };
-        console.log(ayanokoji('database') + `${id} pengguna baru.`);
+        data[id] = { ...DEFAULT_USER, id: getNextId() };
+        console.log(ayanokoji('database') + `${id} pengguna baru. id = ${data[id].id}`);
         simpan();
     } else {
         let kurang = false;
@@ -73,6 +101,10 @@ function addData(id) {
                 kurang = true;
             }
         }
+        if (!data[id].id) {
+            data[id].id = getNextId();
+            kurang = true;
+        }
         if (kurang) simpan();
     }
 }
@@ -80,7 +112,7 @@ function addData(id) {
 function setUser(id, item, value) {
     if (!data[id]) return;
     const stringItem = ["nama", "pp", "bg", "title", "flag", "daily", "race", "ach", "rein", "taks"];
-    const numberItem = ["yen", "exp", "level", "chat", "gacha", "cmd", "allach"];
+    const numberItem = ["yen", "exp", "level", "chat", "gacha", "cmd", "allach", "id"];
     if (stringItem.includes(item)) {
         data[id][item] = value;
     } else if (numberItem.includes(item)) {
@@ -97,16 +129,12 @@ function getData(id) {
         for (const key in DEFAULT_USER) {
             if (data[id][key] === undefined) data[id][key] = DEFAULT_USER[key];
         }
+        if (!data[id].id) {
+            data[id].id = getNextId();
+            simpan();
+        }
     }
     return data[id] || data;
-}
-
-function simpan() {
-    fs.writeFile(DB_PATH, JSON.stringify(data, null, 2), (err) => {
-        if (err) {
-            console.log(logo.error + "Terjadi kesalahan pada db: ", err);
-        }
-    });
 }
 
 //LOG AYANOKOJI
@@ -487,6 +515,7 @@ const args = parts;
     return api.sendMessage(`Pelan pelan... (">~<)`, event.threadID, event.messageID)
 }
                     console.log(logo.info + `Menjalankan perintah ${hady.nama}.`);
+                    setUser(event.senderID, "cmd", `${getData(event.senderID).cmd + 1}`);                  
                     if (!hady.peran || hady.peran == 0) {
                         return await Ayanokoji({ api, event, args, setUser, getData });
                     }

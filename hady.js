@@ -37,7 +37,13 @@ const DEFAULT_USER = {
     "title": "Dark Sistem",
     "flag": "jp",
     "daily": null,
-    "gacha": 0 
+    "gacha": 0,
+    "race": "",
+    "cmd": 0,
+    "ach": "",
+    "allach": 0,
+    "rein": "",
+    "taks": "",
 };
 
 function migrateData() {
@@ -73,8 +79,8 @@ function addData(id) {
 
 function setUser(id, item, value) {
     if (!data[id]) return;
-    const stringItem = ["nama", "pp", "bg", "title", "flag", "daily"];
-    const numberItem = ["yen", "exp", "level", "chat", "gacha"];
+    const stringItem = ["nama", "pp", "bg", "title", "flag", "daily", "race", "ach", "rein", "taks"];
+    const numberItem = ["yen", "exp", "level", "chat", "gacha", "cmd", "allach"];
     if (stringItem.includes(item)) {
         data[id][item] = value;
     } else if (numberItem.includes(item)) {

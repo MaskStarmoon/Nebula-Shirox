@@ -123,15 +123,15 @@ module.exports = {
     ctx.fillStyle = "#fff";
     ctx.font = `bold ${F(0.019)}px Sans`;
     ctx.fillText(`Level ${level}`, lx + F(0.030), ly + Y(POS.lv.dy));
-    const barX = lx + F(0.022), barY = ly + Y(POS.bar.dy), barW = lw - F(0.024), barH = Y(POS.bar.h);
+    const barX = lx + F(0.026), barY = ly + Y(POS.bar.dy), barW = lw - F(0.030), barH = Y(POS.bar.h);
     ctx.fillStyle = "rgba(0,0,0,.25)";
     ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, barH / 2); ctx.fill();
     const persen = Math.max(0, Math.min(exp / maxExp, 1));
     ctx.fillStyle = "#fff";
     ctx.beginPath(); ctx.roundRect(barX, barY, Math.max(barW * persen, barH), barH, barH / 2); ctx.fill();
     ctx.font = `bold ${F(0.013)}px Sans`;
-    ctx.fillText(`${exp} Experience Points`, lx + F(0.028), ly + Y(POS.exp.dy));
-
+    ctx.fillText(`${exp} Experience Points`, lx + F(0.029), ly + Y(POS.exp.dy));
+    
     // 3 BOX TENGAH 
     const midTop = Y(0.795), midH = Y(0.09);
     const mid = (xP, wP, text, color) => {

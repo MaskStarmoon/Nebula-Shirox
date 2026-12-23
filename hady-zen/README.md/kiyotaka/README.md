@@ -1,1 +1,0 @@
-Ini Folder baca sendiri

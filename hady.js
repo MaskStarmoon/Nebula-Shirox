@@ -484,7 +484,7 @@ const args = parts;
         const cek = global.kuldownNotif.get(key)
         if (cek === sekarang) global.kuldownNotif.delete(key)
     }, durasi)
-    return api.sendMessage("Sabar dong :v", event.threadID, event.messageID)
+    return api.sendMessage("Pelan pelan... (>~<)", event.threadID, event.messageID)
 }
                     console.log(logo.info + `Menjalankan perintah ${hady.nama}.`);
                     if (!hady.peran || hady.peran == 0) {

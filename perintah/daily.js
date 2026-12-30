@@ -23,10 +23,10 @@ module.exports = {
     }
 
     const teks =
-      `🎁 *DAILY*\n\n` +
-      `*Yen* dapet 20 yen\n` +
-      `*Exp* dapet 100 exp\n\n` +
-      `Balas pesan ini dengan *yen* atau *exp*.`
+      `# *Daily*\n\n` +
+      `*Yen* - 5 Yen\n` +
+      `*Exp* - 100 Experience Points\n\n` +
+      `Balas pesan ini dengan *Yen* atau *Exp*.`
 
     const info = await api.sendMessage(teks, event.threadID, event.messageID)
     const msgID = info?.key?.id
@@ -47,9 +47,9 @@ module.exports = {
         }
 
         if (jawaban === "yen") {
-          setUser(event.senderID, "yen", (dataNow.yen || 0) + 20)
+          setUser(event.senderID, "yen", (dataNow.yen || 0) + 5)
           setUser(event.senderID, "daily", hady)
-          api.sendMessage("Kamu berhasil mengklaim *20 yen*.", event.threadID, event.messageID)
+          api.sendMessage("Kamu berhasil mengklaim *5 yen*.", event.threadID, event.messageID)
           return true
         }
 

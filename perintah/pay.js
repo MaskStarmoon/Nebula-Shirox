@@ -4,80 +4,53 @@ module.exports = {
     penulis: "Hady Zen",
     kuldown: 30,
     peran: 0,
-    tutor: "<tag/reply> <jumlah>",
+    tutor: "<id> <jumlah>",
     kategori: "game",
     harga: 0
   },
   Ayanokoji: async function ({ api, event, args, getData, setUser }) {
     const senderID = event.senderID;
+    const senderData = getData(senderID);
 
-    function cariMentionedJid(obj, depth = 0) {
-      if (!obj || typeof obj !== "object" || depth > 5) return null;
-      if (Array.isArray(obj.mentionedJid) && obj.mentionedJid.length > 0) return obj.mentionedJid[0];
-      if (Array.isArray(obj.mentionedJids) && obj.mentionedJids.length > 0) return obj.mentionedJids[0];
-      if (Array.isArray(obj.mentions) && obj.mentions.length > 0) {
-        const m = obj.mentions[0];
-        return typeof m === "string" ? m : (m.id || m.jid || m);
-      }
-      for (const k in obj) {
-        const r = cariMentionedJid(obj[k], depth + 1);
-        if (r) return r;
-      }
-      return null;
+    const targetFakeID = parseInt(args[0], 10);
+    const duit = parseInt(args[1], 10);
+
+    if (isNaN(targetFakeID) || targetFakeID <= 0) {
+      return api.sendMessage("Masukin ID tujuan, contoh: *.pay 2 10*", event.threadID, event.messageID);
     }
 
-    let targetID = event.isReply ? event.repliedSender : null;
-
-    if (!targetID) {
-      targetID = cariMentionedJid(event);
+    if (isNaN(duit) || duit <= 0) {
+      return api.sendMessage("Jumlah yen harus angka valid, contoh: *.pay 2 10*", event.threadID, event.messageID);
     }
 
-    let targetData = targetID ? getData(targetID) : null;
-    let realTargetID = targetID;
+    const all = getData();
+    let realTargetID = null;
+    let targetData = null;
 
-    if (!targetData && !targetID) {
-      const tagNama = args.slice(0, -1).join(" ").replace(/^@/, "").trim();
-      if (tagNama) {
-        const all = getData();
-        for (const id in all) {
-          const dbNama = String(all[id].nama || "").toLowerCase();
-          if (dbNama === tagNama.toLowerCase() || dbNama.includes(tagNama.toLowerCase()) || tagNama.toLowerCase().includes(dbNama)) {
-            if (dbNama.length >= 3) {
-              targetData = all[id];
-              realTargetID = id;
-              break;
-            }
-          }
-        }
+    for (const id in all) {
+      if (Number(all[id].id) === targetFakeID) {
+        realTargetID = id;
+        targetData = all[id];
+        break;
       }
     }
 
     if (!targetData || !realTargetID) {
-      return api.sendMessage("*Tag* atau *balas pesan* orangnya, contoh: *,pay @hady 10* atau balas chat dia pakai *.pay 10*", event.threadID, event.messageID);
+      return api.sendMessage(`ID *#${targetFakeID}* gak ketemu.`, event.threadID, event.messageID);
     }
 
-    const normalize = (id) => String(id).replace(/[^0-9]/g, "");
-    if (normalize(realTargetID) === normalize(senderID)) {
+    if (String(realTargetID) === String(senderID) || Number(senderData?.id) === targetFakeID) {
       return api.sendMessage("Kamu tidak bisa mengirim yen ke diri sendiri.", event.threadID, event.messageID);
     }
 
-    const duit = parseInt(args[args.length - 1], 10);
-    if (isNaN(duit) || duit <= 0) {
-      return api.sendMessage("Jumlah yen harus angka valid, contoh *.pay @hady 10*.", event.threadID, event.messageID);
-    }
-
-    const senderData = getData(senderID);
-    if (!senderData || senderData.yen < duit) {
-      return api.sendMessage(`Saldo kamu gak cukup, kamu cuma punya *${senderData ? senderData.yen : 0} yen*.`, event.threadID, event.messageID);
+    if (!senderData || (senderData.yen || 0) < duit) {
+      return api.sendMessage(`Saldo kamu gak cukup, kamu cuma punya *${(senderData?.yen || 0).toLocaleString("id-ID")} yen*.`, event.threadID, event.messageID);
     }
 
     setUser(senderID, "yen", senderData.yen - duit);
-    setUser(realTargetID, "yen", targetData.yen + duit);
+    setUser(realTargetID, "yen", (targetData.yen || 0) + duit);
 
-    return api.sendMessage(
-      `Berhasil transfer *${duit} yen* ke *${targetData.nama}*`,
-      event.threadID,
-      event.messageID
-    );
+    api.sendMessage(`*${senderData.nama}* (#${senderData.id}) transfer *${duit.toLocaleString("id-ID")}¥* ke akun kamu.`, realTargetID);
+    return api.sendMessage(`Berhasil transfer *${duit.toLocaleString("id-ID")}¥* ke *${targetData.nama}* (#${targetData.id}).`, event.threadID, event.messageID);
   }
 };

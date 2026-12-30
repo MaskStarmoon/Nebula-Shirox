@@ -4,11 +4,12 @@
 const express = require('express');
 const app = express();
 const { logo, ayanokoji } = require('./hady-zen/log');
-const fs = require('fs');
-const path = require('path');
+const fs = require("node:fs");
+const path = require("node:path");
+const axios = require("axios");
 const { DyAI } = require('./hady-zen/kiyoponAI');
 const { version } = require('./package');
-const { awalan, nama, admin, warna, maintain, chatdm, imgbbkey, setting, nomorBot } = require('./dyzen');
+const { awalan, nama, admin, warna, maintain, chatdm, imgbbkey, setting, nomorBot, firebase,  game } = require('./dyzen');
 const sharp = require('sharp');
 const ffmpeg = require('fluent-ffmpeg');
 const ffmpegPath = require('ffmpeg-static');
@@ -17,13 +18,10 @@ const { kuldown } = require('./hady-zen/kuldown');
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, downloadContentFromMessage } = require("@whiskeysockets/baileys");
 
 const kiyopon = logo.ayanokoji;
-global.Ayanokoji = { awalan: awalan, nama: nama, warna: warna, admin: admin, logo: logo, imgbbkey: imgbbkey };
+global.Ayanokoji = { awalan: awalan, nama: nama, warna: warna, admin: admin, logo: logo, imgbbkey: imgbbkey, firebase: firebase,  game: game };
 if (!global.KiyotakaHandlers) global.KiyotakaHandlers = new Map();
 
 //DATA AYANOKOJI 
-
-const fs = require("node:fs");
-const path = require("node:path");
 
 let data = {};
 const DB_PATH = path.join('hady-zen', 'kiyopon.db');
@@ -32,7 +30,7 @@ if (fs.existsSync(DB_PATH)) {
 }
 
 const DEFAULT_USER = {
-    "nama": "Unknown",
+    "nama": "Elfaria User!",
     "yen": 0,
     "exp": 0,
     "level": 1,
@@ -43,13 +41,19 @@ const DEFAULT_USER = {
     "flag": "jp",
     "daily": null,
     "gacha": 0,
-    "race": "",
+    "race": "Human",
     "cmd": 0,
     "ach": "",
     "allach": 0,
-    "rein": "",
+    "rein": 0,
     "taks": "",
     "id": 0,
+    "vanity": "",
+    "lovers": "",
+    "tf": 70,
+    "rps": 0,
+    "sdx": 0,
+    "chess": 0
 };
 
 function simpan() {
@@ -111,8 +115,8 @@ function addData(id) {
 
 function setUser(id, item, value) {
     if (!data[id]) return;
-    const stringItem = ["nama", "pp", "bg", "title", "flag", "daily", "race", "ach", "rein", "taks"];
-    const numberItem = ["yen", "exp", "level", "chat", "gacha", "cmd", "allach", "id"];
+    const stringItem = ["nama", "pp", "bg", "title", "flag", "daily", "race", "ach", "taks", "vanity", "lovers"];
+    const numberItem = ["yen", "exp", "level", "chat", "gacha", "cmd", "allach", "id", "rein", "tf", "rps", "sdx", "chess"];
     if (stringItem.includes(item)) {
         data[id][item] = value;
     } else if (numberItem.includes(item)) {
@@ -400,19 +404,51 @@ async function downloadMedia(msg) {
         event_global = event;
         
 // YEN AND LV UP
-        addData(event.senderID);
-        data[event.senderID].chat++;
-        if (data[event.senderID].chat % 4 === 0) {
-            data[event.senderID].yen += 1;
-            data[event.senderID].exp += 2;
+                addData(event.senderID);
+        const user = data[event.senderID];
+
+        if (user.tf === undefined) user.tf = 50;
+        user.tf = Math.max(0, Math.min(100, user.tf));
+
+        global.tfSpam = global.tfSpam || new Map();
+        const sekarang = Date.now();
+        const st = global.tfSpam.get(event.senderID) || { terakhir: 0, cepat: 0, normal: 0 };
+        const jeda = sekarang - st.terakhir;
+        st.terakhir = sekarang;
+
+        let spam = false;
+        if (jeda < 1200) {
+            st.cepat++;
+            if (st.cepat >= 3) spam = true;
+        } else {
+            st.cepat = 0;
         }
-        if (data[event.senderID].exp >= 100) {
-            data[event.senderID].exp -= 100;
-            data[event.senderID].level += 1;
-            await api.sendMessage(`Selamat *${data[event.senderID].nama}*!, Kamu telah naik ke level ${data[event.senderID].level}.`, event.threadID);
+
+        if (spam) {
+            user.tf = Math.max(0, user.tf - 1);
+            st.normal = 0;
+        } else {
+            st.normal++;
+            if (st.normal >= 10) {
+                user.tf = Math.min(100, user.tf + 1);
+                st.normal = 0;
+            }
+        }
+        global.tfSpam.set(event.senderID, st);
+
+        user.chat++;
+        if (!spam && user.chat % 4 === 0) {
+            user.yen += 1;
+            user.exp += 6;
+        }
+        if (user.exp >= 100) {
+            const naik = Math.floor(user.exp / 100);
+            user.exp %= 100;
+            user.level += naik;
+            await api.sendMessage(`Selamat *${user.nama}*, Kamu telah naik ke level ${user.level}!`, event.threadID);
         }
         simpan();
-
+        
 // ONCHAT AYANOKOJI
 const senderNum = event.senderID.split('@')[0].split(':')[0];
 const senderFull = event.senderID;
@@ -424,17 +460,65 @@ const isAdmin = admin.includes(senderNum)
   || senderNum === nomorBot.replace(/[^0-9]/g, '');   
         if (global.Ayanokoji.maintain === true && !isAdmin || chatdm === false && event.isGroup == false && !isAdmin) return;
         addData(event.senderID);
-        if (body.toLowerCase() == "prefix") return api.sendMessage(`Awalan ${nama} adalah: ${awalan}`, event.threadID, event.messageID);
-        if (body.toLowerCase().startsWith(nama.toLowerCase())) {
-            const ijo = body.slice(nama.length) || " hai";
-            DyAI(ijo, event.senderID).then(jawaban => {
-                return api.sendMessage(jawaban, event.threadID, event.messageID);
-            }).catch(e => {
-                console.log(e);
-                return api.sendMessage("Error: " + e, event.threadID, event.messageID);
-            });
-        };
 
+        // ACH 
+        
+const fsAch = require("node:fs");
+const pathAch = require("node:path");
+
+const DAFTAR_ACH = [
+  { id: 1,  nama: "ECHO",            stat: "chat",  target: 100,     bintang: 1 },
+  { id: 2,  nama: "THE RIGHT HAND",  stat: "chat",  target: 1000,    bintang: 2 },
+  { id: 3,  nama: "RAVEN NIGHTFALL", stat: "level", target: 10,      bintang: 1 },
+  { id: 4,  nama: "GENERAL",         stat: "level", target: 50,      bintang: 2 },
+  { id: 5,  nama: "LEGEND",          stat: "level", target: 100,     bintang: 3 },
+  { id: 6,  nama: "BAREFOOT SPIRIT", stat: "yen",   target: 10000,   bintang: 1 },
+  { id: 7,  nama: "LORD OF RICHES",  stat: "yen",   target: 1000000, bintang: 3 },
+  { id: 8,  nama: "THE SOURCE",      stat: "cmd",   target: 100,     bintang: 2 },
+  { id: 9,  nama: "WILD CARD",       stat: "gacha", target: 50,      bintang: 2 },
+  { id: 10, nama: "IMMORTALITY",     stat: "rein",  target: 1,       bintang: 3 },
+  { id: 11, nama: "MAOU",            stat: "race",  target: 1,       bintang: 4 },
+  { id: 12, nama: "ASCENSION",       stat: "admin", target: 1,       bintang: 5 },
+  { id: 13, nama: "EL YAPPING",      stat: "chat",  target: 2000,    bintang: 3 },
+  { id: 14, nama: "Penggacha",       stat: "gacha", target: 410,     bintang: 2 },
+];
+
+const FILE_ACH = pathAch.join(process.cwd(), "hady-zen", "data", "ach.json");
+const achCooldown = new Map();
+
+async function cekAchievement(api, event, data) {
+  try {
+    const userId = event.senderID;
+    const now = Date.now();
+    if (now - (achCooldown.get(userId) || 0) < 10000) return;
+    achCooldown.set(userId, now);
+
+    const adminList = (global.Ayanokoji?.admin || []).map(String);
+    const stat = {
+      level: 1,
+      ...data,
+      race: data?.race ? 1 : 0,
+      admin: adminList.includes(String(userId)) ? 1 : 0,
+    };
+
+    let db = {};
+    try { db = JSON.parse(fsAch.readFileSync(FILE_ACH, "utf8")); } catch {}
+    const punya = new Set(db[userId] || []);
+    const baru = DAFTAR_ACH.filter(a => !punya.has(a.id) && (stat[a.stat] || 0) >= a.target);
+    if (!baru.length) return;
+
+    baru.forEach(a => punya.add(a.id));
+    db[userId] = [...punya];
+    fsAch.mkdirSync(pathAch.dirname(FILE_ACH), { recursive: true });
+    fsAch.writeFileSync(FILE_ACH, JSON.stringify(db, null, 2));
+
+    const teks = baru.map(a =>
+      `🎉 ACHIEVEMENT TERBUKA!\n🏆 [${a.id}] ${a.nama} ${"★".repeat(a.bintang || 1)}\nPasang: .setach ${a.id}`
+    ).join("\n\n");
+    await api.sendMessage({ text: teks }, event.threadID, event.messageID);
+  } catch {}
+}
+    cekAchievement(api, event, getData(event.senderID) || {});
         // ONREPLY AYANOKOJI
         {
             const bodyBersih = (body || "").trim()
@@ -480,6 +564,7 @@ const cipa = bodyLog.length > 40 ? bodyLog.slice(0, 40) + "..." : bodyLog;
 const parts = body.slice(awalan.length).trim().split(/ +/);
 const cmd = parts.shift().toLowerCase();
 const args = parts;
+        
 // CMDS AYANOKOJI
         async function hady_cmd(cmd, api, event) {
             const args = parts;
@@ -512,10 +597,12 @@ const args = parts;
         const cek = global.kuldownNotif.get(key)
         if (cek === sekarang) global.kuldownNotif.delete(key)
     }, durasi)
-    return api.sendMessage(`Pelan pelan... (">~<)`, event.threadID, event.messageID)
+    return api.sendMessage(`Pelan-pelan.. (>~<")`, event.threadID, event.messageID)
 }
                     console.log(logo.info + `Menjalankan perintah ${hady.nama}.`);
-                    setUser(event.senderID, "cmd", `${getData(event.senderID).cmd + 1}`);                  
+                    addData(event.senderID);
+                    data[event.senderID].cmd += 1;
+                    simpan();             
                     if (!hady.peran || hady.peran == 0) {
                         return await Ayanokoji({ api, event, args, setUser, getData });
                     }
@@ -527,15 +614,11 @@ const args = parts;
                     }
                     return api.sendMessage("Kamu tidak diizinkan menggunakan perintah ini.", event.threadID, event.messageID);
                 }
-                if (!ditemukan) {
-                    const mirip = saran(cmd, listCmd);
-                    return api.sendMessage(mirip ? `Mungkin maksud kamu *${awalan}${mirip}*?` : `Perintah *${cmd}* tidak ada, gunakan *${awalan}menu* buat lihat daftar perintah.`, event.threadID, event.messageID);
-                }
             } catch (error) {
                 console.log(logo.error + "Perintah error: " + error.message);
             }
         }
-        hady_cmd(cmd, api, event);
+        hady_cmd(cmd, api, event); // >>> DIUBAH 2: cek lagi setelah command selesai
     });
     isReconnecting = false;
 }

@@ -60,7 +60,7 @@ module.exports = {
 
     if (yen < 2) {
       return api.sendMessage(
-        "Kamu butuh *2 yen* untuk mengganti background.",
+        "Kamu membutuhkan *2 yen* untuk mengganti background.",
         event.threadID,
         event.messageID
       );
@@ -71,7 +71,7 @@ module.exports = {
 
       if (!mentah) {
         return api.sendMessage(
-          "*Reply sebuah gambar* untuk dijadikan background.",
+          "*Balas gambar* untuk dijadikan background.",
           event.threadID,
           event.messageID
         );

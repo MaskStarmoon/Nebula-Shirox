@@ -1,0 +1,120 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@10.9.9
+2 info using node@v22.23.4
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/container/.npmrc
+5 silly config load:file:/home/container/.npm-global/etc/npmrc
+6 verbose title npm install
+7 verbose argv "install" "--no-audit" "--no-fund" "--no-progress"
+8 verbose logfile logs-max:10 dir:/home/container/.npm/_logs/2026-12-29T00_32_22_979Z-
+9 verbose logfile /home/container/.npm/_logs/2026-12-29T00_32_22_979Z-debug-0.log
+10 silly logfile start cleaning logs, removing 1 files
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:271581184 maxSize:67895296 maxEntrySize:33947648
+13 silly idealTree buildDeps
+14 silly reify moves {}
+15 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-win32-x64
+16 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-win32-x64' ]
+17 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-win32-ia32
+18 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-win32-ia32' ]
+19 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-win32-arm64
+20 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-win32-arm64' ]
+21 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-webcontainers-wasm32
+22 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-webcontainers-wasm32' ]
+23 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-webcontainers-wasm32/node_modules/@img/sharp-wasm32
+24 silly reify mark deleted [
+24 silly reify   '/home/container/node_modules/@img/sharp-webcontainers-wasm32/node_modules/@img/sharp-wasm32'
+24 silly reify ]
+25 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-webcontainers-wasm32/node_modules/@emnapi/runtime
+26 silly reify mark deleted [
+26 silly reify   '/home/container/node_modules/@img/sharp-webcontainers-wasm32/node_modules/@emnapi/runtime'
+26 silly reify ]
+27 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-webcontainers-wasm32/node_modules/tslib
+28 silly reify mark deleted [
+28 silly reify   '/home/container/node_modules/@img/sharp-webcontainers-wasm32/node_modules/tslib'
+28 silly reify ]
+29 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-linuxmusl-arm64
+30 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-linuxmusl-arm64' ]
+31 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-linux-s390x
+32 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-linux-s390x' ]
+33 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-linux-riscv64
+34 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-linux-riscv64' ]
+35 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-linux-ppc64
+36 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-linux-ppc64' ]
+37 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-linux-arm64
+38 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-linux-arm64' ]
+39 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-linux-arm
+40 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-linux-arm' ]
+41 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-linuxmusl-arm64
+42 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-linuxmusl-arm64' ]
+43 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-linux-s390x
+44 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-linux-s390x' ]
+45 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-linux-riscv64
+46 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-linux-riscv64' ]
+47 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-linux-ppc64
+48 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-linux-ppc64' ]
+49 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-linux-arm64
+50 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-linux-arm64' ]
+51 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-linux-arm
+52 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-linux-arm' ]
+53 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-darwin-x64
+54 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-darwin-x64' ]
+55 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-libvips-darwin-arm64
+56 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-libvips-darwin-arm64' ]
+57 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-freebsd-wasm32
+58 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-freebsd-wasm32' ]
+59 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-freebsd-wasm32/node_modules/@img/sharp-wasm32
+60 silly reify mark deleted [
+60 silly reify   '/home/container/node_modules/@img/sharp-freebsd-wasm32/node_modules/@img/sharp-wasm32'
+60 silly reify ]
+61 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-freebsd-wasm32/node_modules/@emnapi/runtime
+62 silly reify mark deleted [
+62 silly reify   '/home/container/node_modules/@img/sharp-freebsd-wasm32/node_modules/@emnapi/runtime'
+62 silly reify ]
+63 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-freebsd-wasm32/node_modules/tslib
+64 silly reify mark deleted [
+64 silly reify   '/home/container/node_modules/@img/sharp-freebsd-wasm32/node_modules/tslib'
+64 silly reify ]
+65 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-darwin-x64
+66 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-darwin-x64' ]
+67 verbose reify failed optional dependency /home/container/node_modules/@img/sharp-darwin-arm64
+68 silly reify mark deleted [ '/home/container/node_modules/@img/sharp-darwin-arm64' ]
+69 http cache tslib@https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz 1ms (cache hit)
+70 http cache @emnapi/runtime@https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz 0ms (cache hit)
+71 http cache tslib@https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz 0ms (cache hit)
+72 http cache @img/sharp-wasm32@https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz 0ms (cache hit)
+73 http cache @emnapi/runtime@https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz 0ms (cache hit)
+74 http cache @img/sharp-wasm32@https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz 0ms (cache hit)
+75 silly ADD
+76 silly ADD
+77 silly ADD
+78 silly ADD
+79 silly ADD node_modules/tslib
+80 silly ADD node_modules/@img/sharp-wasm32
+81 silly ADD node_modules/@emnapi/runtime
+82 silly ADD
+83 silly ADD
+84 silly ADD
+85 silly ADD
+86 silly ADD
+87 silly ADD
+88 silly ADD
+89 silly ADD
+90 silly ADD
+91 silly ADD
+92 silly ADD
+93 silly ADD
+94 silly ADD
+95 silly ADD
+96 silly ADD
+97 silly ADD node_modules/tslib
+98 silly ADD node_modules/@img/sharp-wasm32
+99 silly ADD node_modules/@emnapi/runtime
+100 silly ADD
+101 silly ADD
+102 verbose cwd /home/container
+103 verbose os Linux 6.1.0-54-amd64
+104 verbose node v22.23.4
+105 verbose npm  v10.9.9
+106 verbose exit 0
+107 info ok

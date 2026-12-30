@@ -5,7 +5,7 @@ module.exports = {
     kuldown: 5,
     peran: 0,
     tutor: "nya.",
-    kategori: "info"
+    kategori: "fun"
   },
   Ayanokoji: async function ({ api, event }) {
     return api.sendMessage("nya.", event.threadID, event.messageID);

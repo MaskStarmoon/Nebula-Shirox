@@ -165,8 +165,8 @@ function fmtNum(n) {
 
 module.exports = {
   hady: {
-    nama: "arkn3",
-    penulis: "Carel",
+    nama: "arkn2",
+    penulis: "Veng Modif",
     kuldown: 5,
     peran: 0,
     tutor: "<pull/bulk/inv/sell/wipe/lock/unlock/show>",
@@ -448,10 +448,10 @@ Perintah:
       const bw = contentW + 46 + 150;
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(0, by + 38);
-      ctx.lineTo(bw, by + 62);
-      ctx.lineTo(bw - 22, by + 168);
-      ctx.lineTo(0, by + 212);
+      ctx.moveTo(0, by + 4);
+      ctx.lineTo(bw, by + 64);
+      ctx.lineTo(bw - 12, by + 180);
+      ctx.lineTo(0, by + 258);
       ctx.closePath();
       const fadeBanner = ctx.createLinearGradient(0, 0, bw, 0);
       fadeBanner.addColorStop(0, "rgba(0,0,0,0.94)");
@@ -472,7 +472,7 @@ Perintah:
       }
       ctx.save();
       ctx.translate(118, by + 118);
-      ctx.rotate(-0.18);
+      ctx.rotate(-0.48);
       ctx.fillStyle = "rgba(160,165,175,0.55)";
       ctx.font = `280px sans-serif`;
       ctx.textAlign = "center";
